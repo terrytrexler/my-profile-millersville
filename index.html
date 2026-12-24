@@ -8,6 +8,7 @@
 </head>
 <body>
   <header>
+    <h2 id="greeting">Hello</h2>
     <h1><span aria-hidden="true">🇺🇸</span> Terry TreXler <span aria-hidden="true">🇺🇸</span></h1>
     <p>USMC veteran learning to build websites and tools with AI</p>
   </header>
@@ -68,6 +69,19 @@
   <footer>
     <p>&copy; 2026 Terry TreXler. All rights reserved.</p>
   </footer>
+
+  <script>
+    const hour = new Date().getHours(); // 0 to 23, from the visitor's clock
+    const greeting = document.getElementById("greeting");
+
+    if (hour < 12) {
+      greeting.textContent = "Good morning";
+    } else if (hour < 17) {
+      greeting.textContent = "Good afternoon";
+    } else {
+      greeting.textContent = "Good evening";
+    }
+  </script>
 </body>
 </html>
 
