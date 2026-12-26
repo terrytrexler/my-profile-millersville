@@ -37,6 +37,13 @@
         <li>Building with Claude Code</li>
         <li>Writing clear AI prompts</li>
       </ul>
+      <form id="skill-form">
+        <p>
+          <label for="new-skill">Add a skill</label>
+          <input type="text" id="new-skill" name="new-skill" autocomplete="off">
+        </p>
+        <button type="submit">Add</button>
+      </form>
     </section>
     <section id="contact">
       <h2>Contact</h2>
@@ -90,6 +97,22 @@
       skillsList.hidden = !skillsList.hidden;
       toggleButton.textContent = skillsList.hidden ? "Show Skills" : "Hide Skills";
       toggleButton.setAttribute("aria-expanded", String(!skillsList.hidden));
+    });
+
+    const skillForm = document.querySelector("#skill-form");
+    const skillInput = document.querySelector("#new-skill");
+
+    skillForm.addEventListener("submit", (e) => {
+      e.preventDefault(); // stop the page from reloading
+
+      const skill = skillInput.value.trim(); // remove extra spaces
+      if (skill === "") return; // empty box: do nothing
+
+      const item = document.createElement("li");
+      item.textContent = skill;
+      skillsList.append(item);
+
+      skillInput.value = "";
     });
   </script>
 </body>
