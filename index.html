@@ -45,6 +45,21 @@
         <button type="submit">Add</button>
       </form>
     </section>
+    <section id="projects">
+      <h2>Projects</h2>
+      <ul id="projects-list"></ul>
+      <form id="project-form">
+        <p>
+          <label for="project-name">Project name</label>
+          <input type="text" id="project-name" name="project-name" autocomplete="off">
+        </p>
+        <p>
+          <label for="project-description">Project description</label>
+          <input type="text" id="project-description" name="project-description" autocomplete="off">
+        </p>
+        <button type="submit">Add project</button>
+      </form>
+    </section>
     <section id="contact">
       <h2>Contact</h2>
       <p>Email me at <a href="mailto:terry@terrytrexler.com">terry@terrytrexler.com</a></p>
@@ -114,6 +129,66 @@
 
       skillInput.value = "";
     });
+
+    // Projects: the array is where the data lives
+    let projects = [
+      {
+        id: 1,
+        name: "Profile Page",
+        description: "A responsive page I built with HTML, CSS and JavaScript."
+      }
+    ];
+    let nextId = 2;
+
+    const projectsList = document.querySelector("#projects-list");
+    const projectForm = document.querySelector("#project-form");
+    const projectName = document.querySelector("#project-name");
+    const projectDescription = document.querySelector("#project-description");
+
+    // Clears the list, then redraws it from the array
+    function renderProjects() {
+      projectsList.textContent = "";
+
+      projects.forEach((project) => {
+        const item = document.createElement("li");
+
+        const title = document.createElement("h3");
+        title.textContent = project.name;
+
+        const description = document.createElement("p");
+        description.textContent = project.description;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "Remove";
+        removeButton.setAttribute("aria-label", `Remove ${project.name}`);
+        removeButton.addEventListener("click", () => {
+          // Keep every project except this one
+          projects = projects.filter((p) => p.id !== project.id);
+          renderProjects();
+        });
+
+        item.append(title, description, removeButton);
+        projectsList.append(item);
+      });
+    }
+
+    projectForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = projectName.value.trim();
+      const description = projectDescription.value.trim();
+      if (name === "" || description === "") return; // both are needed
+
+      projects.push({ id: nextId, name: name, description: description });
+      nextId = nextId + 1;
+      renderProjects();
+
+      projectName.value = "";
+      projectDescription.value = "";
+    });
+
+    renderProjects(); // draw the list when the page first loads
   </script>
 </body>
 </html>

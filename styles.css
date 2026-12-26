@@ -121,7 +121,31 @@ section {
 }
 
 /* ==============================
-   Contact form
+   Projects
+   ============================== */
+#projects-list {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+}
+
+#projects-list li {
+  padding: 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+}
+
+#projects-list h3 {
+  color: var(--accent);
+  line-height: 1.4;
+}
+
+#projects-list button {
+  margin-top: 1rem;
+}
+
+/* ==============================
+   Forms (skills, projects and contact)
    ============================== */
 form {
   margin-top: 1.5rem;
