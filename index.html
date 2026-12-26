@@ -27,23 +27,35 @@
       <p>I'm Terry TreXler, a USMC veteran learning to build with AI. I'm starting with the fundamentals: writing clean HTML, styling pages with CSS, and using tools like Claude Code to turn ideas into working projects. I learn best by doing, so each page I make is a little better than the last. This profile is where I'll share my progress.</p>
     </section>
 
-    <button type="button" id="toggle-skills" aria-expanded="true" aria-controls="skills-list">Hide Skills</button>
+    <button type="button" id="toggle-skills" aria-expanded="true" aria-controls="skills-view">Hide Skills</button>
     <section id="skills">
       <h2>Skills</h2>
-      <ul id="skills-list">
-        <li>Semantic HTML</li>
-        <li>CSS basics</li>
-        <li>Mobile-responsive design</li>
-        <li>Building with Claude Code</li>
-        <li>Writing clear AI prompts</li>
-      </ul>
       <form id="skill-form">
         <p>
           <label for="new-skill">Add a skill</label>
           <input type="text" id="new-skill" name="new-skill" autocomplete="off">
         </p>
+        <p>
+          <label for="skill-level">Level</label>
+          <select id="skill-level" name="skill-level">
+            <option value="learning">Learning</option>
+            <option value="practicing">Practicing</option>
+            <option value="confident">Confident</option>
+          </select>
+        </p>
         <button type="submit">Add</button>
       </form>
+      <div id="skills-view">
+        <div id="skill-filters" role="group" aria-label="Filter skills by level">
+          <button type="button" data-level="all">All</button>
+          <button type="button" data-level="learning">Learning</button>
+          <button type="button" data-level="practicing">Practicing</button>
+          <button type="button" data-level="confident">Confident</button>
+        </div>
+        <ul id="skills-list"></ul>
+        <p id="skills-empty" hidden>No skills at this level yet.</p>
+        <p id="skills-count" role="status"></p>
+      </div>
     </section>
     <section id="projects">
       <h2>Projects</h2>
@@ -94,6 +106,16 @@
   </footer>
 
   <script>
+    // Skills: the array is where the data lives
+    const skills = [
+      { name: "Semantic HTML", level: "practicing" },
+      { name: "CSS basics", level: "practicing" },
+      { name: "Mobile-responsive design", level: "learning" },
+      { name: "Building with Claude Code", level: "practicing" },
+      { name: "Writing clear AI prompts", level: "practicing" }
+    ];
+    let activeFilter = "all"; // which filter button is on
+
     const hour = new Date().getHours(); // 0 to 23, from the visitor's clock
     const greeting = document.getElementById("greeting");
 
@@ -106,29 +128,74 @@
     }
 
     const toggleButton = document.getElementById("toggle-skills");
+    const skillsView = document.getElementById("skills-view"); // filters + list + count
     const skillsList = document.getElementById("skills-list");
 
     toggleButton.addEventListener("click", () => {
-      skillsList.hidden = !skillsList.hidden;
-      toggleButton.textContent = skillsList.hidden ? "Show Skills" : "Hide Skills";
-      toggleButton.setAttribute("aria-expanded", String(!skillsList.hidden));
+      skillsView.hidden = !skillsView.hidden;
+      toggleButton.textContent = skillsView.hidden ? "Show Skills" : "Hide Skills";
+      toggleButton.setAttribute("aria-expanded", String(!skillsView.hidden));
     });
 
     const skillForm = document.querySelector("#skill-form");
     const skillInput = document.querySelector("#new-skill");
+    const skillLevel = document.querySelector("#skill-level");
+    const skillsCount = document.querySelector("#skills-count");
+    const skillsEmpty = document.querySelector("#skills-empty");
+    const filterButtons = document.querySelectorAll("#skill-filters button");
+
+    // Clears the list, then redraws the skills that match the active filter
+    function renderSkills() {
+      skillsList.textContent = "";
+
+      // filter() makes a new, shorter array. The original skills array never changes.
+      const visibleSkills = skills.filter((skill) => {
+        return activeFilter === "all" || skill.level === activeFilter;
+      });
+
+      visibleSkills.forEach((skill) => {
+        const item = document.createElement("li");
+        item.textContent = skill.name;
+
+        const level = document.createElement("span");
+        level.className = "skill-level";
+        level.textContent = skill.level;
+
+        item.append(level);
+        skillsList.append(item);
+      });
+
+      skillsEmpty.hidden = visibleSkills.length > 0; // only show the message when nothing matches
+      skillsCount.textContent = `Showing ${visibleSkills.length} of ${skills.length} skills`;
+
+      // Highlight only the button that matches the active filter
+      filterButtons.forEach((button) => {
+        const isActive = button.dataset.level === activeFilter;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.level;
+        renderSkills();
+      });
+    });
 
     skillForm.addEventListener("submit", (e) => {
       e.preventDefault(); // stop the page from reloading
 
-      const skill = skillInput.value.trim(); // remove extra spaces
-      if (skill === "") return; // empty box: do nothing
+      const name = skillInput.value.trim(); // remove extra spaces
+      if (name === "") return; // empty box: do nothing
 
-      const item = document.createElement("li");
-      item.textContent = skill;
-      skillsList.append(item);
+      skills.push({ name: name, level: skillLevel.value });
+      renderSkills();
 
-      skillInput.value = "";
+      skillForm.reset(); // empty the box and put the level back to Learning
     });
+
+    renderSkills(); // draw the list when the page first loads
 
     // Projects: the array is where the data lives
     let projects = [

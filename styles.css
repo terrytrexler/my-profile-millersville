@@ -108,16 +108,51 @@ section {
   list-style: none;
 }
 
-/* Needed because display: grid would override the hidden attribute */
-#skills ul[hidden] {
-  display: none;
-}
-
 #skills li {
   padding: 1rem;
   border: 1px solid var(--accent);
   border-radius: 0.5rem;
   line-height: 1.4;
+}
+
+#skills-list {
+  margin-top: 1.5rem;
+}
+
+#skill-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+#skill-filters button {
+  width: auto;
+  padding: 0.5rem 1rem;
+  background-color: var(--background);
+  color: var(--accent);
+}
+
+#skill-filters button:hover {
+  text-decoration: underline;
+}
+
+/* The filter that is on right now */
+#skill-filters button.active {
+  background-color: var(--accent);
+  color: var(--background);
+}
+
+#skills-count {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.skill-level {
+  display: block;
+  color: var(--accent);
+  font-size: 0.9rem;
+  text-transform: capitalize;
 }
 
 /* ==============================
