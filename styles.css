@@ -108,6 +108,11 @@ section {
   list-style: none;
 }
 
+/* Needed because display: grid would override the hidden attribute */
+#skills ul[hidden] {
+  display: none;
+}
+
 #skills li {
   padding: 1rem;
   border: 1px solid var(--accent);
