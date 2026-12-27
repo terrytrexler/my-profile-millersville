@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Terry TreXler</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" aria-current="page">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>About</h1>
+  </header>
+
+  <main>
+    <section>
+      <p>I'm Terry TreXler, a USMC veteran learning to build with AI. I'm starting with the fundamentals: writing clean HTML, styling pages with CSS, and using tools like Claude Code to turn ideas into working projects. I learn best by doing, so each page I make is a little better than the last. This profile is where I'll share my progress.</p>
+    </section>
+
+    <button type="button" id="toggle-skills" aria-expanded="true" aria-controls="skills-view">Hide Skills</button>
+    <section id="skills">
+      <h2>Skills</h2>
+      <form id="skill-form">
+        <p>
+          <label for="new-skill">Add a skill</label>
+          <input type="text" id="new-skill" name="new-skill" autocomplete="off">
+        </p>
+        <p>
+          <label for="skill-level">Level</label>
+          <select id="skill-level" name="skill-level">
+            <option value="learning">Learning</option>
+            <option value="practicing">Practicing</option>
+            <option value="confident">Confident</option>
+          </select>
+        </p>
+        <button type="submit">Add</button>
+      </form>
+      <div id="skills-view">
+        <div id="skill-filters" role="group" aria-label="Filter skills by level">
+          <button type="button" data-level="all">All</button>
+          <button type="button" data-level="learning">Learning</button>
+          <button type="button" data-level="practicing">Practicing</button>
+          <button type="button" data-level="confident">Confident</button>
+        </div>
+        <ul id="skills-list"></ul>
+        <p id="skills-empty" hidden>No skills at this level yet.</p>
+        <p id="skills-count" role="status"></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 Terry TreXler. All rights reserved.</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

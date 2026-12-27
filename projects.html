@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Terry TreXler</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>Projects</h1>
+  </header>
+
+  <main>
+    <section id="projects">
+      <h2>My projects</h2>
+      <ul id="projects-list"></ul>
+      <form id="project-form">
+        <p>
+          <label for="project-name">Project name</label>
+          <input type="text" id="project-name" name="project-name" autocomplete="off">
+        </p>
+        <p>
+          <label for="project-description">Project description</label>
+          <input type="text" id="project-description" name="project-description" autocomplete="off">
+        </p>
+        <button type="submit">Add project</button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 Terry TreXler. All rights reserved.</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

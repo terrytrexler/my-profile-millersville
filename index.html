@@ -7,70 +7,24 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+    </ul>
+  </nav>
+
   <header>
     <h2 id="greeting">Hello</h2>
     <h1><span aria-hidden="true">🇺🇸</span> Terry TreXler <span aria-hidden="true">🇺🇸</span></h1>
     <p>USMC veteran learning to build websites and tools with AI</p>
   </header>
 
-  <nav>
-    <ul>
-      <li><a href="#">About</a></li>
-      <li><a href="#">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
   <main>
     <section>
-      <h2>About</h2>
-      <p>I'm Terry TreXler, a USMC veteran learning to build with AI. I'm starting with the fundamentals: writing clean HTML, styling pages with CSS, and using tools like Claude Code to turn ideas into working projects. I learn best by doing, so each page I make is a little better than the last. This profile is where I'll share my progress.</p>
-    </section>
-
-    <button type="button" id="toggle-skills" aria-expanded="true" aria-controls="skills-view">Hide Skills</button>
-    <section id="skills">
-      <h2>Skills</h2>
-      <form id="skill-form">
-        <p>
-          <label for="new-skill">Add a skill</label>
-          <input type="text" id="new-skill" name="new-skill" autocomplete="off">
-        </p>
-        <p>
-          <label for="skill-level">Level</label>
-          <select id="skill-level" name="skill-level">
-            <option value="learning">Learning</option>
-            <option value="practicing">Practicing</option>
-            <option value="confident">Confident</option>
-          </select>
-        </p>
-        <button type="submit">Add</button>
-      </form>
-      <div id="skills-view">
-        <div id="skill-filters" role="group" aria-label="Filter skills by level">
-          <button type="button" data-level="all">All</button>
-          <button type="button" data-level="learning">Learning</button>
-          <button type="button" data-level="practicing">Practicing</button>
-          <button type="button" data-level="confident">Confident</button>
-        </div>
-        <ul id="skills-list"></ul>
-        <p id="skills-empty" hidden>No skills at this level yet.</p>
-        <p id="skills-count" role="status"></p>
-      </div>
-    </section>
-    <section id="projects">
-      <h2>Projects</h2>
-      <ul id="projects-list"></ul>
-      <form id="project-form">
-        <p>
-          <label for="project-name">Project name</label>
-          <input type="text" id="project-name" name="project-name" autocomplete="off">
-        </p>
-        <p>
-          <label for="project-description">Project description</label>
-          <input type="text" id="project-description" name="project-description" autocomplete="off">
-        </p>
-        <button type="submit">Add project</button>
-      </form>
+      <h2>Welcome</h2>
+      <p>Learn more <a href="about.html">about me and my skills</a>, or see <a href="projects.html">my projects</a>.</p>
     </section>
     <section id="contact">
       <h2>Contact</h2>
@@ -105,158 +59,6 @@
     <p>&copy; 2026 Terry TreXler. All rights reserved.</p>
   </footer>
 
-  <script>
-    // Skills: the array is where the data lives
-    const skills = [
-      { name: "Semantic HTML", level: "learning" },
-      { name: "CSS basics", level: "learning" },
-      { name: "Mobile-responsive design", level: "learning" },
-      { name: "Building with Claude Code", level: "learning" },
-      { name: "Writing clear AI prompts", level: "learning" }
-    ];
-    let activeFilter = "all"; // which filter button is on
-
-    const hour = new Date().getHours(); // 0 to 23, from the visitor's clock
-    const greeting = document.getElementById("greeting");
-
-    if (hour < 12) {
-      greeting.textContent = "Good morning";
-    } else if (hour < 17) {
-      greeting.textContent = "Good afternoon";
-    } else {
-      greeting.textContent = "Good evening";
-    }
-
-    const toggleButton = document.getElementById("toggle-skills");
-    const skillsView = document.getElementById("skills-view"); // filters + list + count
-    const skillsList = document.getElementById("skills-list");
-
-    toggleButton.addEventListener("click", () => {
-      skillsView.hidden = !skillsView.hidden;
-      toggleButton.textContent = skillsView.hidden ? "Show Skills" : "Hide Skills";
-      toggleButton.setAttribute("aria-expanded", String(!skillsView.hidden));
-    });
-
-    const skillForm = document.querySelector("#skill-form");
-    const skillInput = document.querySelector("#new-skill");
-    const skillLevel = document.querySelector("#skill-level");
-    const skillsCount = document.querySelector("#skills-count");
-    const skillsEmpty = document.querySelector("#skills-empty");
-    const filterButtons = document.querySelectorAll("#skill-filters button");
-
-    // Clears the list, then redraws the skills that match the active filter
-    function renderSkills() {
-      skillsList.textContent = "";
-
-      // filter() makes a new, shorter array. The original skills array never changes.
-      const visibleSkills = skills.filter((skill) => {
-        return activeFilter === "all" || skill.level === activeFilter;
-      });
-
-      visibleSkills.forEach((skill) => {
-        const item = document.createElement("li");
-        item.textContent = skill.name;
-
-        const level = document.createElement("span");
-        level.className = "skill-level";
-        level.textContent = skill.level;
-
-        item.append(level);
-        skillsList.append(item);
-      });
-
-      skillsEmpty.hidden = visibleSkills.length > 0; // only show the message when nothing matches
-      skillsCount.textContent = `Showing ${visibleSkills.length} of ${skills.length} skills`;
-
-      // Highlight only the button that matches the active filter
-      filterButtons.forEach((button) => {
-        const isActive = button.dataset.level === activeFilter;
-        button.classList.toggle("active", isActive);
-        button.setAttribute("aria-pressed", String(isActive));
-      });
-    }
-
-    filterButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        activeFilter = button.dataset.level;
-        renderSkills();
-      });
-    });
-
-    skillForm.addEventListener("submit", (e) => {
-      e.preventDefault(); // stop the page from reloading
-
-      const name = skillInput.value.trim(); // remove extra spaces
-      if (name === "") return; // empty box: do nothing
-
-      skills.push({ name: name, level: skillLevel.value });
-      renderSkills();
-
-      skillForm.reset(); // empty the box and put the level back to Learning
-    });
-
-    renderSkills(); // draw the list when the page first loads
-
-    // Projects: the array is where the data lives
-    let projects = [
-      {
-        id: 1,
-        name: "Profile Page",
-        description: "A responsive page I built with HTML, CSS and JavaScript."
-      }
-    ];
-    let nextId = 2;
-
-    const projectsList = document.querySelector("#projects-list");
-    const projectForm = document.querySelector("#project-form");
-    const projectName = document.querySelector("#project-name");
-    const projectDescription = document.querySelector("#project-description");
-
-    // Clears the list, then redraws it from the array
-    function renderProjects() {
-      projectsList.textContent = "";
-
-      projects.forEach((project) => {
-        const item = document.createElement("li");
-
-        const title = document.createElement("h3");
-        title.textContent = project.name;
-
-        const description = document.createElement("p");
-        description.textContent = project.description;
-
-        const removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.textContent = "Remove";
-        removeButton.setAttribute("aria-label", `Remove ${project.name}`);
-        removeButton.addEventListener("click", () => {
-          // Keep every project except this one
-          projects = projects.filter((p) => p.id !== project.id);
-          renderProjects();
-        });
-
-        item.append(title, description, removeButton);
-        projectsList.append(item);
-      });
-    }
-
-    projectForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const name = projectName.value.trim();
-      const description = projectDescription.value.trim();
-      if (name === "" || description === "") return; // both are needed
-
-      projects.push({ id: nextId, name: name, description: description });
-      nextId = nextId + 1;
-      renderProjects();
-
-      projectName.value = "";
-      projectDescription.value = "";
-    });
-
-    renderProjects(); // draw the list when the page first loads
-  </script>
+  <script src="scripts.js"></script>
 </body>
 </html>
-
