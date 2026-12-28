@@ -162,3 +162,54 @@ if (projectsList) {
 
   renderProjects(); // draw the list when the page first loads
 }
+
+// ===== Projects page: random user from an API =====
+const userCard = document.querySelector("#user-card");
+
+if (userCard) {
+  const loadUserButton = document.querySelector("#load-user");
+
+  async function loadRandomUser() {
+    userCard.textContent = "Loading...";
+    loadUserButton.disabled = true; // no double clicks while we wait
+
+    try {
+      // 1. Ask the API for a user, and wait for the answer
+      const response = await fetch("https://randomuser.me/api/");
+      if (!response.ok) throw new Error(`The API answered with ${response.status}`);
+
+      // 2. Turn the JSON text into a JavaScript object
+      const data = await response.json();
+
+      // 3. Pull out only the parts we need
+      const user = data.results[0];
+      const firstName = user.name.first;
+      const lastName = user.name.last;
+      const email = user.email;
+      const picture = user.picture.large;
+
+      // 4. Build the card
+      const photo = document.createElement("img");
+      photo.src = picture;
+      photo.alt = `Photo of ${firstName} ${lastName}`;
+
+      const name = document.createElement("p");
+      name.className = "user-name";
+      name.textContent = `${firstName} ${lastName}`;
+
+      const emailLine = document.createElement("p");
+      emailLine.textContent = email;
+
+      userCard.textContent = "";
+      userCard.append(photo, name, emailLine);
+    } catch (error) {
+      console.error(error);
+      userCard.textContent = "Couldn't load a user. Please try again.";
+    } finally {
+      loadUserButton.disabled = false; // runs whether it worked or not
+    }
+  }
+
+  loadUserButton.addEventListener("click", loadRandomUser);
+  loadRandomUser(); // load the first user when the page opens
+}

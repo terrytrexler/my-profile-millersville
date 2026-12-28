@@ -188,6 +188,35 @@ section {
 }
 
 /* ==============================
+   Random user card
+   ============================== */
+#user-card {
+  max-width: 20rem;
+  min-height: 15rem; /* keeps the button from jumping while loading */
+  margin: 1rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  text-align: center;
+  overflow-wrap: anywhere; /* long emails wrap instead of spilling out */
+}
+
+#user-card img {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%; /* makes the square photo a circle */
+}
+
+.user-name {
+  font-weight: 700;
+}
+
+#load-user:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ==============================
    Forms (skills, projects and contact)
    ============================== */
 form {
