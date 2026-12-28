@@ -41,6 +41,18 @@
       <div id="user-card" aria-live="polite"></div>
       <button type="button" id="load-user">Load Another</button>
     </section>
+    <section id="city-weather">
+      <h2>City weather</h2>
+      <form id="weather-form">
+        <p>
+          <label for="weather-city">City</label>
+          <input type="text" id="weather-city" name="weather-city" placeholder="Norfolk, VA" autocomplete="off">
+        </p>
+        <button type="submit">Search</button>
+      </form>
+      <div id="weather-result" role="status"></div>
+      <p class="weather-credit">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+    </section>
   </main>
   <footer>
     <p>&copy; 2026 Terry TreXler. All rights reserved.</p>

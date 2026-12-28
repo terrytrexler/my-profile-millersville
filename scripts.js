@@ -213,3 +213,129 @@ if (userCard) {
   loadUserButton.addEventListener("click", loadRandomUser);
   loadRandomUser(); // load the first user when the page opens
 }
+
+// ===== Projects page: city weather search =====
+const weatherForm = document.querySelector("#weather-form");
+
+if (weatherForm) {
+  const weatherInput = document.querySelector("#weather-city");
+  const weatherButton = weatherForm.querySelector("button");
+  const weatherResult = document.querySelector("#weather-result");
+
+  // Asks an API for data. Stops with an error if the API has a problem.
+  async function getData(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`The API answered with ${response.status}`);
+    return await response.json();
+  }
+
+  // Turns 50 into "50°F / 10°C"
+  function showTemperature(fahrenheit) {
+    const celsius = (fahrenheit - 32) * 5 / 9;
+    return `${Math.round(fahrenheit)}°F / ${Math.round(celsius)}°C`;
+  }
+
+  // Turns "2026-12-28T17:00" into "5 PM"
+  function showHour(time) {
+    const hour = Number(time.slice(11, 13)); // 0 to 23
+    return `${hour % 12 || 12} ${hour < 12 ? "AM" : "PM"}`;
+  }
+
+  function renderWeather(place, weather) {
+    const card = document.createElement("div");
+    card.className = "weather-card";
+
+    const title = document.createElement("h3");
+    const country = place.country_code === "US" ? "" : place.country;
+    // Avoids "Tokyo, Tokyo, Japan"
+    const state = country && place.admin1 === place.name ? "" : place.admin1;
+    // filter(Boolean) skips any part that's missing
+    title.textContent = [place.name, state, country].filter(Boolean).join(", ");
+
+    const time = document.createElement("p");
+    const localTime = new Date().toLocaleTimeString("en-US", {
+      timeZone: weather.timezone, // the city's time zone, not yours
+      hour: "numeric",
+      minute: "2-digit"
+    });
+    time.textContent = `Current time: ${localTime}`;
+
+    const stats = document.createElement("dl");
+    const rows = [
+      ["Now", weather.current.temperature_2m],
+      ["High", weather.daily.temperature_2m_max[0]],
+      ["Low", weather.daily.temperature_2m_min[0]]
+    ];
+    rows.forEach(([label, temperature]) => {
+      const row = document.createElement("div");
+      const name = document.createElement("dt");
+      name.textContent = label;
+      const value = document.createElement("dd");
+      value.textContent = showTemperature(temperature);
+      row.append(name, value);
+      stats.append(row);
+    });
+
+    const hoursTitle = document.createElement("h4");
+    hoursTitle.textContent = "Next 12 hours";
+
+    const hours = document.createElement("ol");
+    weather.hourly.time.forEach((hourTime, index) => {
+      const item = document.createElement("li");
+      const hourName = document.createElement("strong");
+      hourName.textContent = showHour(hourTime);
+      const hourTemperature = document.createElement("span");
+      // The times and temperatures are two lists in the same order
+      hourTemperature.textContent = showTemperature(weather.hourly.temperature_2m[index]);
+      item.append(hourName, hourTemperature);
+      hours.append(item);
+    });
+
+    card.append(title, time, stats, hoursTitle, hours);
+    weatherResult.textContent = "";
+    weatherResult.append(card);
+  }
+
+  async function searchWeather(city) {
+    weatherResult.textContent = "Loading..."; // this also clears the last result
+    weatherButton.disabled = true;
+
+    try {
+      // Endpoint 1: turn the city name into a latitude and longitude
+      const cityData = await getData(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en`
+      );
+      if (!cityData.results) {
+        weatherResult.textContent = "City not found - check your spelling.";
+        return;
+      }
+      const place = cityData.results[0];
+
+      // Endpoint 2: use that latitude and longitude to get the weather
+      const weather = await getData(
+        `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}` +
+        "&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min" +
+        "&hourly=temperature_2m&forecast_hours=12" +
+        "&temperature_unit=fahrenheit&timezone=auto&forecast_days=1"
+      );
+
+      renderWeather(place, weather);
+    } catch (error) {
+      console.error(error);
+      weatherResult.textContent = "Couldn't get the weather. Please try again.";
+    } finally {
+      weatherButton.disabled = false; // runs whether it worked or not
+    }
+  }
+
+  weatherForm.addEventListener("submit", (e) => {
+    e.preventDefault(); // stop the page from reloading
+
+    const city = weatherInput.value.trim();
+    if (city === "") {
+      weatherResult.textContent = "Please type a city.";
+      return;
+    }
+    searchWeather(city);
+  });
+}

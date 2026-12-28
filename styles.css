@@ -267,6 +267,76 @@ button:hover {
 }
 
 /* ==============================
+   City weather search
+   ============================== */
+#weather-form {
+  max-width: 24rem;
+}
+
+#weather-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#weather-result {
+  margin: 1rem 0;
+}
+
+.weather-card {
+  max-width: 24rem;
+  padding: 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+}
+
+.weather-card h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.weather-card dl {
+  margin-top: 0.75rem;
+}
+
+/* Label on the left, temperature on the right */
+.weather-card dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--accent);
+}
+
+.weather-card dd {
+  font-weight: 700;
+}
+
+.weather-card h4 {
+  margin: 1rem 0 0.5rem;
+}
+
+/* As many columns as will fit */
+.weather-card ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.weather-card li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.weather-credit {
+  font-size: 0.9rem;
+}
+
+/* ==============================
    Focus states (keyboard and form)
    ============================== */
 a:focus-visible,
