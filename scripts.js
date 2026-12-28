@@ -108,10 +108,33 @@ if (projectsList) {
     {
       id: 1,
       name: "Profile Page",
-      description: "A responsive page I built with HTML, CSS and JavaScript."
+      description: "A responsive page I built with HTML, CSS and JavaScript.",
+      link: "https://github.com/terrytrexler/my-profile-millersville",
+      linkText: "See the code"
+    },
+    {
+      id: 2,
+      name: "City Blog",
+      description: "A three-page site about coastal Virginia cities, with a category filter and a live weather search.",
+      link: "https://aim-w4d3-portfolio-tau.vercel.app",
+      linkText: "Visit the site"
+    },
+    {
+      id: 3,
+      name: "TreXler's Tip Calculator",
+      description: "Splits a bill and tip between people, and checks off who has paid.",
+      link: "https://aim-mini-app-x.vercel.app",
+      linkText: "Try it"
+    },
+    {
+      id: 4,
+      name: "Event Registration Form",
+      description: "A form that checks each answer and saves registrations in the browser.",
+      link: "https://github.com/terrytrexler/aim-w4d3-forms",
+      linkText: "See the code"
     }
   ];
-  let nextId = 2;
+  let nextId = 5;
 
   const projectForm = document.querySelector("#project-form");
   const projectName = document.querySelector("#project-name");
@@ -140,7 +163,18 @@ if (projectsList) {
         renderProjects();
       });
 
-      item.append(title, description, removeButton);
+      item.append(title, description);
+
+      // Projects added with the form don't have a link
+      if (project.link) {
+        const link = document.createElement("a");
+        link.href = project.link;
+        link.textContent = project.linkText;
+        link.setAttribute("aria-label", `${project.linkText}: ${project.name}`);
+        item.append(link);
+      }
+
+      item.append(removeButton);
       projectsList.append(item);
     });
   }

@@ -184,6 +184,7 @@ section {
 }
 
 #projects-list button {
+  display: block; /* puts Remove on its own line, under the link */
   margin-top: 1rem;
 }
 
